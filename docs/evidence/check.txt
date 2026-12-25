@@ -1,0 +1,50 @@
+
+> release-safety-kit@1.0.0 check
+> npm run typecheck && npm test
+
+
+> release-safety-kit@1.0.0 typecheck
+> tsc --noEmit
+
+
+> release-safety-kit@1.0.0 test
+> node --test "tests/**/*.test.ts"
+
+✔ the bundle inside the APK is never on trial (1.343209ms)
+✔ only a newly published update is judged (0.113292ms)
+✔ two unconfirmed starts are allowed, the third rolls back (0.131459ms)
+✔ a confirmed update is not tried again, and a new one starts from zero (0.103458ms)
+✔ a failed update stays failed (0.0585ms)
+✔ rolling back stores the report, sends it, then reloads (0.10825ms)
+✔ with nothing to go back to, it keeps the report and does not reload (0.289167ms)
+✔ the shipped checks pass on this code (0.159ms)
+✔ a check can fail by result, by throwing, or by hanging (21.861583ms)
+✔ a bucket is stable and inside [0, 100) (4.72675ms)
+✔ 10% reaches about 10%, and raising to 50% keeps every one of them (24.110459ms)
+✔ 0% reaches nobody and 100% reaches everybody (1.701208ms)
+✔ no verdict below the minimum sample, even at 100% failures (0.487167ms)
+✔ a failure rate of exactly the limit does not halt, one more does (0.082958ms)
+✔ reports count once per install, failure is final, and only served installs count (0.064167ms)
+✔ after a halt, a phone that never had the bad release is offered the last good one (0.120916ms)
+✔ after a halt, a phone that was offered the bad release gets a newer copy of the good one (0.117958ms)
+✔ one failed phone leaves the release alone for everyone else (0.070958ms)
+✔ a later fix wins over the rollback copy (0.096084ms)
+✔ with nothing proven to return to, the phone is sent back to the APK bundle (0.062792ms)
+✔ a release that only ever failed is not "last good" for anyone (0.057375ms)
+✔ another runtime version is never offered (0.033917ms)
+✔ a halted release cannot be raised again, and percent is bounded (0.196916ms)
+✔ parses the structured headers expo-updates sends (0.683792ms)
+✔ a manifest is multipart, signed, and its asset hashes match what is served (12.2495ms)
+✔ expo-updates' failed-update header and the app's extra params are both reports (3.663916ms)
+✔ a rollback copy is marked as one, so the app does not put it on trial (5.1625ms)
+✔ another runtime version gets "no update" (0.597ms)
+✔ releases and reports survive a restart (0.18475ms)
+✔ a request without an install id is rejected, and test hooks are off by default (2.058667ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.55375

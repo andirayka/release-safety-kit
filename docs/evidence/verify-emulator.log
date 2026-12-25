@@ -1,0 +1,106 @@
+date: 2026-12-25T05:21:07.655Z
+device: sdk_gphone64_arm64, Android 16, API 36, emulator=1
+build: release APK. Update server: local stand-in. Install ids starting with sim- are simulated clients.
+
+== 0. Control: nothing published, the bundle inside the APK runs
+  ok  screen shows: Version 1.0 | Built into the app | Total $25.00
+  this phone's install id: 304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5
+
+== 1. Control: a good update is downloaded and applied
+  publish "2.0" at 100% (runtime 1)
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  the phone downloaded the 2.0 bundle
+  ok  screen shows: Version 2.0 | Over-the-air update | Health check passed
+  ok  server recorded healthy for this phone
+
+== a. An update that crashes at launch (recovery is expo-updates, not app code)
+  publish "2.1" at 100% (runtime 1)
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  logcat shows the 2.1 bundle really did crash
+  ok  expo-updates fell back to a working update
+  ok  the process is still alive
+  note screen 6 s after the fallback, same process: blank (expo/expo#53933)
+  ok  screen shows: Version 2.0 | Total $25.00
+  ok  server recorded failed for this phone: launch crash (expo-updates)
+  ok  the report came from expo-updates' own failed-update header
+  ok  no reinstall (firstInstallTime still 2026-12-25 12:21:08)
+
+== b. An update that launches but fails its health check, with the server unreachable
+  publish "2.2" at 100% (runtime 1)
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  screen shows: Version 2.2 | Total $NaN | Checking this update
+  ok  screen shows: Update is broken | cart total: wrong result
+  ok  the outage really happened
+  ok  the server has no report yet
+  ok  screen shows: Version 2.0 | Total $25.00
+  ok  server recorded failed for this phone: cart total: wrong result
+  ok  the report says which check failed
+
+== b2. An update that renders, then dies (expo-updates counts that launch as a success)
+  publish "2.3" at 100% (runtime 1)
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  start 1: the process died
+  ok  start 2: the process died
+  ok  logcat shows why
+  ok  expo-updates reported nothing for it
+  ok  screen shows: Version 2.0 | Total $25.00
+  ok  server recorded failed for this phone: did not stay up, 2 starts
+  ok  the third start rolled back without running it
+
+== c. Simulated clients push the failure rate over the limit; the server halts
+  publish "3.0" at 50% (runtime 1)
+  32 of 60 simulated clients are in the 50% rollout
+  ok  2 failed of 10 is exactly 20%: not halted
+  ok  halted at 3 failed of 11 reports
+  ok  raising a halted rollout is refused: Error: A halted release cannot be rolled out again
+  ok  a simulated client on 3.0 is sent the 2.0 bundle again under a new id
+  ok  0 of 50 new simulated clients are offered 3.0
+  ok  screen shows: Version 2.0
+  ok  screen shows: Version 2.0 | Total $25.00
+  ok  this phone, which never had 3.0, was never offered it
+  ok  quick restarts did not get the rolled-back version judged as broken
+
+== d. 10% rollout, then 50% (2000 simulated clients, no phone)
+  publish "4.0" at 10% (runtime 1)
+  ok  rollout raised to 50%
+  offered at 10%: 201 of 2000 (10.05%)
+  offered at 50%: 996 of 2000 (49.80%)
+  ok  10% rollout is within 8-12%
+  ok  50% rollout is within 45-55%
+  ok  all 201 of the first 201 are still in
+
+== e. An update for another runtime version is refused, by the server and by the app
+  publish "5.0" at 100% (runtime 2)
+  ok  the server did not offer it to a runtime 1 phone
+  server forced to send it anyway; the phone downloaded it
+  ok  screen shows: Version 2.0
+  ok  the phone does not run it
+  ok  screen shows: Version 2.0
+  ok  the phone does not run it
+
+== f. A manifest whose signature does not match is refused
+  publish "6.0" at 100% (runtime 1)
+  ok  screen shows: Version 2.0
+  ok  the phone never downloaded the 6.0 bundle
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  screen shows: Version 6.0 | Health check passed
+  ok  server recorded healthy for this phone
+  ok  the same release, correctly signed, was accepted
+
+== g. The phone already runs an update when the server halts it
+  ok  10 simulated clients are offered 6.0
+  ok  halted at 9 failed of 10 reports (1 healthy report is this phone)
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  screen shows: Version 2.0 | Total $25.00
+  ok  still no reinstall
+
+== h. A bad first update, with no good release to return to: back to the APK bundle
+  publish "2.2" at 100% (runtime 1)
+  ok  screen shows: Version 1.0 | Built into the app
+  ok  screen shows: Update downloaded. Applies on next start.
+  ok  screen shows: Version 1.0 | Built into the app | Total $25.00
+  ok  server recorded failed for this phone: cart total: wrong result
+  ok  the server sent the rollBackToEmbedded directive
+  ok  screen shows: Version 1.0 | Built into the app
+
+PASS: all scenarios

@@ -1,0 +1,25 @@
+## 1. Halt at exactly the limit
+change in server/releases.ts: `failed / reported > policy.maxFailureRate` -> `failed / reported >= policy.maxFailureRate`
+✖ a failure rate of exactly the limit does not halt, one more does
+ℹ pass 29
+ℹ fail 1
+
+## 2. Forget phones that downloaded a halted release but did not start it
+change in server/releases.ts: `(r) => failed(r) || (r.halted && has(r))` -> `(r) => failed(r)`
+✖ after a halt, a phone that was offered the bad release gets a newer copy of the good one
+ℹ pass 29
+ℹ fail 1
+
+## 3. Date the rollback copy before the bad release, so the phone would ignore it
+change in server/releases.ts: `Date.parse(bad.createdAt) + 1` -> `Date.parse(bad.createdAt) - 1`
+✖ after a halt, a phone that was offered the bad release gets a newer copy of the good one
+✖ with nothing proven to return to, the phone is sent back to the APK bundle
+ℹ pass 28
+ℹ fail 2
+
+## 4. Never give up on an update that dies before confirming
+change in src/updates/session.ts: `attempts >= MAX_ATTEMPTS` -> `attempts > 100`
+✖ two unconfirmed starts are allowed, the third rolls back
+ℹ pass 29
+ℹ fail 1
+

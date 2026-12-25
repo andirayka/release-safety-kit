@@ -1,0 +1,114 @@
+update server on http://127.0.0.1:4105
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=built-in -> nothing
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=built-in -> nothing
+PUBLISH "2.0" 7c3a6ef2-0f9c-4de9-9232-9abe251db9ec runtime=1 percent=100
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=built-in -> "2.0"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.0" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=built-in -> "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.0 -> "2.0"
+REPORT install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.0" healthy
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.0 -> "2.0"
+PUBLISH "2.1" 2c27b179-af79-40a1-8144-8e4523535318 runtime=1 percent=100
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.0 -> "2.1"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.1" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.0 -> "2.1"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.1 -> "2.1"
+REPORT install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.1" failed launch crash (expo-updates)
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.1 -> rollback from "2.1" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=1c0f3199-621e-46a8-845e-d5e76662f597 -> rollback from "2.1" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=1c0f3199-621e-46a8-845e-d5e76662f597 -> rollback from "2.1" to "2.0"
+PUBLISH "2.2" b47c9eee-a40d-46cd-9e24-4a9816fdd1d0 runtime=1 percent=100
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=1c0f3199-621e-46a8-845e-d5e76662f597 -> "2.2"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.2" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=1c0f3199-621e-46a8-845e-d5e76662f597 -> "2.2"
+TEST-FAULT {"badSignature":false,"offline":true,"forcedReleaseId":null}
+OUTAGE dropped a request from install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5
+OUTAGE dropped a request from install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5
+TEST-FAULT {"badSignature":false,"offline":false,"forcedReleaseId":null}
+REPORT install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.2" failed cart total: wrong result
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.2 -> rollback from "2.2" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=85985074-36cb-4f3f-89cf-195a1e799be2 -> rollback from "2.2" to "2.0"
+PUBLISH "2.3" b271c422-0917-427c-8174-6db8b4b1cb61 runtime=1 percent=100
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=85985074-36cb-4f3f-89cf-195a1e799be2 -> "2.3"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.3" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=85985074-36cb-4f3f-89cf-195a1e799be2 -> "2.3"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> "2.3"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> "2.3"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> "2.3"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> "2.3"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> "2.3"
+REPORT install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.3" failed did not stay up, 2 starts
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=2.3 -> rollback from "2.3" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+PUBLISH "3.0" 3944eebf-aff9-473a-9032-158fecf458f8 runtime=1 percent=50
+REPORT install=sim-c-0001 "3.0" healthy
+REPORT install=sim-c-0002 "3.0" healthy
+REPORT install=sim-c-0006 "3.0" healthy
+REPORT install=sim-c-0007 "3.0" healthy
+REPORT install=sim-c-0008 "3.0" healthy
+REPORT install=sim-c-0010 "3.0" healthy
+REPORT install=sim-c-0011 "3.0" healthy
+REPORT install=sim-c-0013 "3.0" healthy
+REPORT install=sim-c-0021 "3.0" failed simulated
+REPORT install=sim-c-0022 "3.0" failed simulated
+REPORT install=sim-c-0023 "3.0" failed simulated
+HALT "3.0": 3 of 11 reports failed
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+PUBLISH "4.0" 4944e87e-c29f-42a0-9176-59375fb38786 runtime=1 percent=10
+ROLLOUT "4.0" percent=50
+ROLLOUT "4.0" percent=0
+PUBLISH "5.0" 585e0ee9-c963-4da9-8028-5098bb65ad67 runtime=2 percent=100
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> rollback from "2.3" to "2.0"
+TEST-FAULT {"badSignature":false,"offline":false,"forcedReleaseId":"585e0ee9-c963-4da9-8028-5098bb65ad67"}
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "5.0" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "5.0"
+TEST-FAULT {"badSignature":false,"offline":false,"forcedReleaseId":null}
+PUBLISH "6.0" 096b783b-4b3d-4440-a641-e790c2033b93 runtime=1 percent=100
+TEST-FAULT {"badSignature":true,"offline":false,"forcedReleaseId":null}
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+TEST-FAULT {"badSignature":false,"offline":false,"forcedReleaseId":null}
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "6.0" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=3b6aba75-2a60-415e-8a97-5f1ca1811128 -> "6.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=6.0 -> "6.0"
+REPORT install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "6.0" healthy
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=6.0 -> "6.0"
+REPORT install=sim-g-0001 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0002 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0003 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0004 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0005 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0006 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0007 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0008 "6.0" failed launch crash (expo-updates)
+REPORT install=sim-g-0009 "6.0" failed launch crash (expo-updates)
+HALT "6.0": 9 of 10 reports failed
+REPORT install=sim-g-0010 "6.0" failed launch crash (expo-updates)
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=6.0 -> rollback from "6.0" to "2.0"
+ASSET install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 "2.0" bundle.hbc
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=6.0 -> rollback from "6.0" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=579061f2-c330-47b0-8448-b7a3a063c2c2 -> rollback from "6.0" to "2.0"
+OFFER install=304d4dbf-6c9d-46f6-8c7c-b3fdefe457a5 runtime=1 current=579061f2-c330-47b0-8448-b7a3a063c2c2 -> rollback from "6.0" to "2.0"
+update server on http://127.0.0.1:4105
+PUBLISH "2.2" 79f9e309-57ea-4a7c-8d93-b32f44acb917 runtime=1 percent=100
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=built-in -> "2.2"
+ASSET install=3745cdd2-65fa-45f6-b390-b59ee720f09b "2.2" bundle.hbc
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=built-in -> "2.2"
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=2.2 -> "2.2"
+REPORT install=3745cdd2-65fa-45f6-b390-b59ee720f09b "2.2" failed cart total: wrong result
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=2.2 -> rollback from "2.2" to the built-in bundle
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=built-in -> rollback from "2.2" to the built-in bundle
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=built-in -> rollback from "2.2" to the built-in bundle
+OFFER install=3745cdd2-65fa-45f6-b390-b59ee720f09b runtime=1 current=built-in -> rollback from "2.2" to the built-in bundle

@@ -1,0 +1,5 @@
+12-25 12:21:22.700 25251 25286 E ReactNativeJS: { [Error: DEMO crash at launch]
+12-25 12:21:22.701 25251 25287 W unknown:BridgelessReact: ReactHost{0}.handleHostException(message = "Error: DEMO crash at launch
+12-25 12:21:22.711 25251 25287 E dev.expo.updates: {"timestamp":1798176082701,"message":"ErrorRecovery: exception encountered: Error: DEMO crash at launch\n\nThis error is located at:\n    at Shop (\/var\/folders\/mb\/xtxg6sw168qb6716tf99pr
+12-25 12:21:22.711 25251 25276 I dev.expo.updates: {"timestamp":1798176082711,"message":"UpdatesErrorRecovery: attempting to fetch a new update, waiting","code":"None","level":"info"}
+12-25 12:21:22.794 25251 25276 I dev.expo.updates: {"timestamp":1798176082794,"message":"UpdatesErrorRecovery: launching new update","code":"None","level":"info"}
